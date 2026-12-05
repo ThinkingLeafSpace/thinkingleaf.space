@@ -1,0 +1,28 @@
+/* V8.11 mobile interaction refinements. Desktop compositions are unchanged. */
+.mobile-menu{display:none}
+@media(max-width:900px){
+ header.top:has(.zr-tools){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:10px max(12px,4%)!important;align-items:center!important}
+ header.top .site-brand-lockup{grid-column:1!important;grid-row:1!important;min-width:0!important;gap:7px!important}
+ header.top .site-brand-lockup img{width:38px!important;height:38px!important;flex-basis:38px!important}
+ header.top .site-brand-lockup__name{font-size:21px!important;line-height:1.15!important}
+ header.top .site-brand-lockup__tagline{font-size:8px!important;letter-spacing:.04em!important}
+ header.top .zr-tools{grid-column:2!important;grid-row:1!important;gap:5px!important;align-items:center!important}
+ header.top .zr-tool,header.top .mobile-menu{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:44px!important;height:48px!important;min-width:44px;padding:4px!important;gap:1px;font-size:10px!important;line-height:1.15;border-radius:12px!important;flex:none;color:#f6f1e3;border:1px solid #cdbd94;background:transparent}
+ header.top .zr-tool[aria-pressed=true],header.top .mobile-menu[aria-expanded=true]{background:#f6f1e3;color:#254a42}
+ header.top .mobile-menu svg{width:20px;height:20px;flex:none}
+ header.top #nav{display:none!important;grid-column:1/-1!important;grid-row:2!important;width:100%!important;padding:6px 0 2px!important;margin:0!important}
+ header.top[data-mobile-menu=open] #nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important}
+ header.top #nav button{min-height:44px!important;text-align:left!important;padding:9px 12px!important;border-radius:9px!important;font-size:14px!important;border:1px solid #d1c39a38!important;white-space:normal!important}
+ header.top #nav button.active{background:#f6f1e3!important;color:#254a42!important}
+ #app .filters button,#app .filters select,#app .q-ed-index button,#app .q-ed-back,#app .q-ed-scroll-link,#app .li-modebar button,#app .li-viewbar button,#app .li-close,#app [data-close-drawer],#app .hs-link{min-height:44px!important}
+ #app .filters input,#app input[type=search],#app #search,#app select{font-size:16px!important;min-height:44px}
+ #app .q-ed-index{gap:12px!important;min-height:56px!important;scrollbar-width:thin!important}
+ #app .q-ed-index button{padding:8px 6px!important;font-size:13px!important;flex:none}
+ #detail>.close,#lightbox button{min-height:44px!important;min-width:44px!important}
+ #detail.ef-record>.close{top: max(8px,env(safe-area-inset-top));margin-right:2px!important}
+ .ef-record .ef-fold-toggle{min-height:44px!important}
+}
+@media(max-width:350px){header.top:has(.zr-tools){padding-inline:9px!important;gap:5px!important}header.top .zr-tools{gap:3px!important}header.top .site-brand-lockup img{width:32px!important;height:32px!important;flex-basis:32px!important}header.top .site-brand-lockup__name{font-size:19px!important}header.top .site-brand-lockup__tagline{font-size:7px!important;letter-spacing:0!important}}
+@media(orientation:landscape) and (max-height:450px) and (max-width:950px){#detail.ef-record>.close{top:3px;min-height:44px!important}#detail{max-height:100dvh!important}}
+
+@media(max-width:600px){#app .q-ed-index{position:static!important;flex-wrap:wrap!important;overflow:visible!important;gap:3px 8px!important;padding:6px 14px!important}#app .q-ed-index button{flex:0 0 auto;min-width:44px!important}}

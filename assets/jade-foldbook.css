@@ -1,0 +1,160 @@
+/* V8.9 / Jade Reverie digital artist's folio. Only the Jade detail view uses this layer. */
+.jfb-book{
+  --jfb-paper:#f7f0df;--jfb-paper-deep:#e9dcc2;--jfb-ink:#3d382e;--jfb-green:#254a40;
+  --jfb-red:#be2628;--jfb-brass:#a88955;--jfb-line:#bca783;
+  position:relative;perspective:1700px;margin:24px 0 34px;isolation:isolate;
+}
+.jfb-cover{
+  position:relative;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  min-height:510px;overflow:hidden;border:1px solid #a78d65;
+  background:linear-gradient(112deg,#e6d8bd 0%,#f8f2e5 48%,#eee2ca 100%);
+  box-shadow:0 4px 0 #d4c3a5,0 8px 0 #b59a72,0 17px 32px #243b3026;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .82s cubic-bezier(.2,.72,.18,1),opacity .48s ease,visibility 0s;
+  z-index:4;
+}
+.jfb-cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.25;
+  background:repeating-linear-gradient(91deg,#8b76551a 0 1px,transparent 1px 5px);
+}
+.jfb-cover::after{
+  content:"";position:absolute;top:0;bottom:0;left:44%;width:20px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,#30271c26,transparent 35%,#fff8e0a8 52%,transparent);
+}
+.jfb-cover-art{position:relative;min-width:0;background:#e7ddca;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.jfb-cover-art::before{content:"";position:absolute;inset:13px;border:1px solid #b69b6d;pointer-events:none;z-index:1}
+.jfb-cover-art img{width:100%;height:100%;max-height:560px;object-fit:contain;display:block;filter:drop-shadow(0 12px 15px #1d2b2340)}
+.jfb-cover-paper{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,66px);color:var(--jfb-ink)}
+.jfb-cover-series{font:11px/1.5 Georgia,serif;letter-spacing:.2em;color:#735d3b;text-transform:uppercase}
+.jfb-cover-rule{width:54px;height:1px;background:var(--jfb-brass);margin:23px 0}
+.jfb-cover-paper h2{font-family:"LXGW WenKai","Kaiti SC",KaiTi,serif;font-weight:500;font-size:clamp(48px,6vw,78px);line-height:1.08;letter-spacing:.08em;color:var(--jfb-red);margin:0}
+.jfb-cover-en{font:italic clamp(21px,2.8vw,30px)/1.4 "Apple Chancery",Georgia,serif;color:#826b46;margin:8px 0 18px}
+.jfb-cover-meta{font-size:13px;letter-spacing:.08em;color:#655943}
+.jfb-cover-open{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:34px;padding:10px 19px;border:1px solid #8c744b;background:#294d42;color:#f7f0df;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.jfb-cover-open:hover{background:#1e3c33;transform:translateY(-2px);box-shadow:0 5px 14px #243b3033}
+.jfb-cover-open svg{width:22px;height:22px;flex:none}
+.jfb-cover-hint{font-size:11px;color:#85765c;margin-top:12px;letter-spacing:.05em}
+.jfb-cover-stamp{position:absolute;right:24px;top:22px;width:50px;height:50px;border:1px solid #ad9060;border-radius:50%;display:grid;place-items:center;color:#987d4d;font:10px Georgia,serif;letter-spacing:.12em;transform:rotate(9deg)}
+.jfb-pages{position:relative;z-index:1}
+.jfb-pages[hidden]{display:none!important}
+.jfb-book.is-open .jfb-cover{
+  position:absolute;inset:0;transform:rotateY(-103deg) translateX(-12px);opacity:.08;
+  pointer-events:none;visibility:hidden;transition:transform .82s cubic-bezier(.2,.72,.18,1),opacity .42s ease,visibility 0s .82s;
+}
+.jfb-book.is-open .jfb-pages{display:block;animation:jfb-pages-arrive .48s .14s both}
+@keyframes jfb-pages-arrive{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+.jfb-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border:1px solid #bca783;background:#eee3cd;color:#594b34}
+.jfb-toolbar-label{font:10px Georgia,serif;letter-spacing:.16em;color:#735d3b}
+.jfb-nav{display:flex;gap:5px;flex-wrap:wrap}
+.jfb-nav button,.jfb-close{
+  min-height:40px;padding:7px 12px;border:1px solid #b9a27b;background:#f8f2e5;color:#4d493d;
+  font:inherit;font-size:12px;cursor:pointer;transition:background .18s,color .18s,border-color .18s;
+}
+.jfb-nav button[aria-current="location"]{background:#294d42;color:#f7f0df;border-color:#294d42}
+.jfb-nav button:hover,.jfb-close:hover{border-color:#8a6d3c}
+.jfb-close{background:transparent;color:#294d42;font-weight:600}
+.jfb-spread{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.94fr) minmax(0,1fr);align-items:stretch;gap:0;perspective:1600px;border:1px solid #ad9875;background:#c9b899;box-shadow:0 12px 32px #1e302626}
+.jfb-page{
+  position:relative;min-width:0;min-height:640px;padding:22px 20px 58px;
+  background:linear-gradient(90deg,#d9c8a8 0,#f8f2e5 5%,#f7f0df 92%,#e6d8bf 100%);
+  color:var(--jfb-ink);box-shadow:inset -10px 0 16px -17px #382b1d, inset 1px 0 #fff8e0;
+  transform-style:preserve-3d;overflow:hidden;
+}
+.jfb-page:nth-child(1){transform-origin:right center}
+.jfb-page:nth-child(2){background:linear-gradient(90deg,#e4d5b9,#faf4e7 12%,#f5edda 88%,#dfcfb1);box-shadow:inset 9px 0 15px -17px #382b1d,inset -9px 0 15px -17px #382b1d}
+.jfb-page:nth-child(3){background:linear-gradient(90deg,#e6d8c0,#faf4e7 8%,#f8f1e1 100%);transform-origin:left center}
+.jfb-book.is-open .jfb-page{animation:jfb-fold-open .76s cubic-bezier(.2,.72,.18,1) both}
+.jfb-book.is-open .jfb-page:nth-child(2){animation-delay:.08s}
+.jfb-book.is-open .jfb-page:nth-child(3){animation-delay:.16s}
+@keyframes jfb-fold-open{from{opacity:.25;transform:rotateY(-13deg) translateX(10px)}to{opacity:1;transform:none}}
+.jfb-page::before{content:"";position:absolute;inset:0 0 0 auto;width:12px;pointer-events:none;z-index:2;background:linear-gradient(90deg,transparent,#4b39211a)}
+.jfb-page:nth-child(2)::before{inset:0 auto 0 0;background:linear-gradient(90deg,#4b39211a,transparent)}
+.jfb-page-kicker{font:10px/1.5 Georgia,serif;letter-spacing:.17em;color:#806a47;margin-bottom:8px}
+.jfb-page-title{font-family:"LXGW WenKai","Kaiti SC",KaiTi,serif;font-size:clamp(21px,2vw,27px);font-weight:500;color:#294d42;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #bba783}
+.jfb-page-foot{position:absolute;bottom:15px;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid #c6b594;color:#897553;font:10px Georgia,serif;letter-spacing:.12em}
+.jfb-page--object{background:linear-gradient(135deg,#e9dfc9,#f7f0df 40%,#e6d7bd)}
+.jfb-page--object .lw-wear-stage{display:block;padding:0;border:0;background:none;color:inherit}
+.jfb-page--object .lw-stage-image{width:100%;max-width:100%;margin:0 auto}
+.jfb-page--object .lw-stage-image .as-exhibit{width:100%;max-width:100%}
+.jfb-page--object .lw-stage-image>figure{padding:7px;background:#eee3ce;border:1px solid #b9a27b}
+.jfb-page--object .lw-stage-image>figure img{max-height:430px;object-fit:contain}
+.jfb-page--object .lw-stage-text{margin:20px 0 0;padding:15px 13px;border-left:2px solid #a98a54;background:#efe5d1}
+.jfb-page--object .lw-stage-text>span{color:#806a47}
+.jfb-page--object .lw-stage-text h3{font-size:22px;color:#294d42;margin:8px 0}
+.jfb-page--object .lw-stage-text p{font-size:13px;line-height:1.85;color:#4f4a3e;margin:0}
+.jfb-page--object .lw-stage-meta{display:block;margin-top:12px;color:#806a47;font-size:11px}
+.jfb-page--object .as-exhibit{color:#f6f1e3}
+.jfb-page--object .as-theatre{aspect-ratio:4/5;min-height:0}
+.jfb-page--object .as-object{width:90%}
+.jfb-page--object .as-stage-caption{font-size:10px}
+.jfb-page--object .as-actions{gap:5px;flex-wrap:wrap}
+.jfb-page--object .as-actions button{font-size:11px;padding:7px 8px;min-height:36px}
+.jfb-page--object .as-disclosure{font-size:10px;line-height:1.6}
+.jfb-page--materials .lw-materials{margin:0;padding:0;border:0}
+.jfb-page--materials .lw-heading{margin:0 0 14px}
+.jfb-page--materials .lw-heading>span{font-size:9px}
+.jfb-page--materials .lw-heading h3{font-size:22px;margin:6px 0;color:#294d42}
+.jfb-page--materials .lw-heading p{font-size:11px;line-height:1.65;margin:0 0 14px;color:#76664e}
+.jfb-page--materials .lw-swatches{display:grid;grid-template-columns:1fr;gap:13px}
+.jfb-page--materials .lw-swatches button{padding:8px;background:#ece1cb;border:1px solid #c6b594;box-shadow:0 3px 8px #493b2510}
+.jfb-page--materials .lw-swatches img{aspect-ratio:4/3;object-fit:cover;background:#e4d7bd}
+.jfb-page--materials .lw-swatches strong{font-size:13px;margin:7px 0 3px}
+.jfb-page--materials .lw-swatches small{font-size:10px;line-height:1.5}
+.jfb-page--text .jfb-text-intro{padding:13px 0 17px;border-bottom:1px solid #c6b594;margin-bottom:18px}
+.jfb-page--text .jfb-text-intro p{font-size:13px;line-height:1.9;margin:8px 0;color:#4f493e}
+.jfb-page--text .lw-original-marker{margin:0 0 15px;padding:0 0 12px;border-top:0;border-bottom:1px solid #c6b594}
+.jfb-page--text .lw-original-marker>span{font-size:9px}
+.jfb-page--text .lw-original-marker p{font-size:10px;line-height:1.6;margin:6px 0}
+.jfb-page--text .text-label{font-size:16px;color:#294d42;margin:16px 0 7px}
+.jfb-page--text .workparagraph{font-size:13px;line-height:1.95;margin:0 0 20px;color:#413b32}
+.jfb-page--text .jfb-editorial-label{font:10px Georgia,serif;letter-spacing:.12em;color:#806a47;margin:25px 0 9px}
+.jfb-page--text .series-return{margin-top:18px;padding:9px 11px;border:1px solid #a98a54;background:transparent;color:#294d42;font-size:12px}
+.jfb-page--text .jfb-page-foot{font-size:9px}
+.jfb-series{margin:30px 0 0;padding-top:20px;border-top:1px solid #9e8b6e88}
+.jfb-series .series-continuation{margin:0}
+.jfb-series .series-continuation h3{font-size:22px;color:#294d42}
+.jfb-series .series-strip button{flex-basis:118px}
+.jfb-series .series-strip img{height:130px}
+.jfb-book :focus-visible{outline:3px solid #e6b422!important;outline-offset:3px!important}
+.jfb-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:1050px){
+  .jfb-spread{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jfb-page--text{grid-column:1/-1;min-height:0}
+  .jfb-page--text .jfb-page-foot{position:static;margin-top:28px}
+}
+@media(max-width:700px){
+  .jfb-cover{grid-template-columns:1fr;min-height:0}
+  .jfb-cover-art{min-height:340px;padding:14px}
+  .jfb-cover-art img{max-height:410px}
+  .jfb-cover-paper{padding:25px 22px 30px}
+  .jfb-cover-stamp{top:auto;bottom:18px;right:18px;width:42px;height:42px;font-size:9px}
+  .jfb-cover-open{margin-top:22px}
+  .jfb-toolbar{align-items:flex-start;padding:10px}
+  .jfb-toolbar-label{width:100%}
+  .jfb-nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .jfb-nav button{padding:7px 4px;font-size:11px}
+  .jfb-spread{grid-template-columns:1fr}
+  .jfb-page{min-height:0;padding:18px 16px 52px}
+  .jfb-page--text{grid-column:auto}
+  .jfb-page--object .as-theatre{aspect-ratio:4/5}
+  .jfb-page--object .lw-stage-image>figure img{max-height:390px}
+  .jfb-page-foot{left:16px;right:16px}
+  .jfb-series .series-strip button{flex-basis:112px}
+}
+@media(prefers-reduced-motion:reduce){
+  .jfb-cover,.jfb-book.is-open .jfb-page,.jfb-book.is-open .jfb-pages{animation:none!important;transition:none!important}
+  .jfb-book.is-open .jfb-cover{display:none}
+}
+
+/* The foldout cover becomes the title surface; keep the existing share action without repeating the title twice. */
+.jfb-article .workhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 10px;margin-bottom:16px;border-bottom:1px solid #9e8b6e55}
+.jfb-article .workhead h2,.jfb-article .workhead .work-en,.jfb-article .workhead .work-meta{display:none!important}
+.jfb-article .workhead>.eyebrow{margin:0;color:#806a47;font-size:11px}
+.jfb-article .workhead .v9-share{margin-left:auto;margin-top:0}
+.jfb-article .workhead .v9-share button{min-height:38px;border:1px solid #a98a54;background:transparent;color:#294d42;padding:7px 11px;font-size:12px}
+@media(max-width:700px){.jfb-article .workhead{align-items:flex-start}.jfb-article .workhead .v9-share{margin-left:0}}
+
+.jfb-page--object .as-disclosure{color:#665a45!important;opacity:1!important;text-shadow:none!important;background:#f0e5d1;padding:7px 9px;margin-top:8px}
+.jfb-page--materials .lw-heading>span{color:#8a724f}
+.jfb-page--materials .lw-heading h3{font-size:17px!important;letter-spacing:.04em}
+.jfb-page--materials .lw-heading p{color:#655b49!important}

@@ -1,0 +1,42 @@
+/* V8.11 · Tactile controls. Aged silver-gold, jade and small vermilion accents. */
+:root{--ui-quiet:#e0dfd0;--ui-metal:#bcbca9;--ui-glint:#dfd0a0;--ui-jade:#456352;--ui-pressed:#172f27;--ui-nav-font:"Huiwen-mincho","Huiwen Local","汇文明朝体","Noto Serif SC","Source Han Serif SC","Songti SC","Noto Serif CJK SC",serif}
+header.top #nav>button,header.top .zr-tool,header.top .mobile-menu{position:relative;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .16s cubic-bezier(.25,1.5,.5,1);}
+header.top #nav>button{font-family:var(--ui-nav-font)!important;font-weight:500!important;font-size:14px;letter-spacing:.045em;line-height:1.4;border:1px solid transparent!important;border-radius:11px!important;padding:8px 11px;min-height:38px;color:var(--ui-quiet)!important;background:transparent!important;box-shadow:none;white-space:nowrap}
+header.top #nav>button[aria-current=page],header.top #nav>button.active{background:#bcbfae!important;color:#203b30!important;border-color:#d5d2ba!important;box-shadow:0 2px 0 #182e24,inset 0 1px 0 #e3e0cf;}
+header.top #nav>button.active:after{content:"";position:absolute;left:calc(50% - 8px);bottom:3px;width:16px;height:2px;border-radius:5px;background:#627762;pointer-events:none}
+header.top .zr-tool,header.top .mobile-menu{border-radius:13px!important;background:#2c493c!important;color:#deded0!important;border:1px solid #8b9783!important;box-shadow:0 2px 0 #172e25;}
+header.top .zr-tool[aria-pressed=true],header.top .mobile-menu[aria-expanded=true]{color:#203b30!important;background:#bcbfae!important;border-color:#d5d2ba!important;box-shadow:0 2px 0 #182e24,inset 0 1px 0 #e3e0cf;}
+header.top .zr-tool-label,header.top .mobile-menu span{font-family:var(--ui-nav-font)!important;font-size:11px!important;font-weight:500;letter-spacing:.06em}
+header.top :is(.zr-tool,.mobile-menu) svg{transition:transform .23s cubic-bezier(.2,1.6,.5,1);transform-origin:center;}
+/* Keep the actual hit target stable in the hover state: only the icon moves. */
+@media(hover:hover) and (pointer:fine){
+ header.top #nav>button:hover{background:#456352!important;color:#fff9e7!important;border-color:#a9b49a!important;box-shadow:0 3px 0 #182e24,inset 0 1px 0 #d7cb9a55;}
+ header.top #nav>button.active:hover{background:#c8cdb9!important;color:#203b30!important;border-color:#e0d1a1!important;}
+ header.top #nav>button:hover:before{content:"";position:absolute;width:5px;height:5px;right:4px;top:4px;background:#dfd0a0;transform:rotate(45deg);pointer-events:none;box-shadow:0 0 7px #dfd0a066;}
+ header.top :is(.zr-tool,.mobile-menu):hover:not(:disabled){background:#456352!important;color:#fff9e7!important;border-color:#c5c6a9!important;box-shadow:0 4px 0 #172e25,inset 0 1px 0 #d7cb9a55;}
+ header.top :is(.zr-tool,.mobile-menu):hover:not(:disabled) svg{transform:translateY(-2px) rotate(-9deg) scale(1.08)}
+ header.top .site-brand-lockup:hover img{animation:zjs-leaf-nod .42s cubic-bezier(.2,1.4,.5,1)}
+}
+@keyframes zjs-leaf-nod{30%{transform:rotate(-7deg) translateY(-2px)}65%{transform:rotate(4deg)}100%{transform:none}}
+header.top #nav>button:active,header.top :is(.zr-tool,.mobile-menu):active:not(:disabled){transform:translateY(2px) scale(.96);background:#20392f!important;color:#f1e6c7!important;border-color:#bdb49a!important;box-shadow:0 0 0 #172e25,inset 0 2px 5px #11271b88}
+header.top :is(.zr-tool,.mobile-menu):active:not(:disabled) svg{transform:scale(.89) rotate(6deg)}
+header.top :is(#nav>button,.zr-tool,.mobile-menu):focus-visible{outline:2px solid #e0d1a1!important;outline-offset:3px}
+header.top .zr-tool:disabled{cursor:default;opacity:.65!important}
+/* Related ordinary controls use the same tactile language, not the same card template. */
+#app :is(.hs-link,.filters button,.li-modebar button,.li-viewbar button),#detail :is(.ef-fold-toggle,.as-actions button,.ml-light,.jfb-nav button){transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s,transform .15s ease;}
+@media(hover:hover) and (pointer:fine){
+ #app :is(.hs-link,.filters button,.li-modebar button,.li-viewbar button):hover:not(:disabled),#detail :is(.ef-fold-toggle,.as-actions button,.ml-light,.jfb-nav button):hover:not(:disabled){box-shadow:0 2px 0 #9e8b6e55;outline:1px solid #9e8b6e80;outline-offset:1px}
+ #app :is(.ef-jade,.ef-forest):hover .ef-icon{background:#456352;color:#fff9e7;transform:rotate(-14deg) scale(1.08)}
+}
+#app :is(.hs-link,.filters button,.li-modebar button,.li-viewbar button):active:not(:disabled),#detail :is(.ef-fold-toggle,.as-actions button,.ml-light,.jfb-nav button):active:not(:disabled){transform:translateY(1px) scale(.97);box-shadow:inset 0 1px 3px #253f3220}
+@media(max-width:900px){header.top #nav>button{font-size:14px!important;white-space:normal;min-height:44px!important;border-color:#9ea99140!important;}header.top #nav>button.active:after{left:auto;right:9px;bottom:calc(50% - 3px);width:6px;height:6px;border-radius:50%}header.top .mobile-menu{min-height:48px!important}}
+@media(prefers-reduced-motion:reduce){header.top *,#app :is(.hs-link,.filters button,.li-modebar button,.li-viewbar button,.ef-icon),#detail :is(.ef-fold-toggle,.as-actions button,.ml-light,.jfb-nav button){animation:none!important;transition:none!important;transform:none!important}}
+html[data-sp-motion=off] header.top *,html[data-sp-motion=off] #app :is(.hs-link,.filters button,.li-modebar button,.li-viewbar button,.ef-icon),html[data-sp-motion=off] #detail :is(.ef-fold-toggle,.as-actions button,.ml-light,.jfb-nav button){animation:none!important;transition:none!important;transform:none!important}
+
+/* A small elastic lift of the label, keeping the hit area stationary. */
+header.top #nav .nav-word{display:inline-block;transform-origin:center;transition:transform .24s cubic-bezier(.18,1.65,.42,1);pointer-events:none}
+@media(hover:hover) and (pointer:fine){header.top #nav>button:hover .nav-word{transform:translateY(-2px) rotate(-2deg) scale(1.035)}header.top #nav>button:hover:before{animation:zjs-nav-glint .45s ease-out both}}
+header.top #nav>button:active .nav-word{transform:translateY(1px) rotate(0deg) scale(.98)}
+@keyframes zjs-nav-glint{0%{opacity:0;transform:rotate(15deg) scale(.2)}55%{opacity:1;transform:rotate(62deg) scale(1.5)}100%{opacity:1;transform:rotate(45deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){header.top #nav>button:before{animation:none!important}}
+html[data-sp-motion=off] header.top #nav>button:before{animation:none!important}

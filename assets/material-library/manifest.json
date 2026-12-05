@@ -1,0 +1,92 @@
+[
+  {
+    "id": "jade-leaf",
+    "recordId": "jade-reverie",
+    "source": "assets/art-jade-reverie-2.webp",
+    "cropPixels": [
+      239,
+      65,
+      597,
+      434
+    ],
+    "sourceSize": [
+      1086,
+      1448
+    ],
+    "image": "assets/material-library/jade-leaf.webp",
+    "label": "叶形饰片",
+    "note": "原作品图局部"
+  },
+  {
+    "id": "jade-metal",
+    "recordId": "jade-reverie",
+    "source": "assets/art-jade-reverie-2.webp",
+    "cropPixels": [
+      456,
+      304,
+      793,
+      637
+    ],
+    "sourceSize": [
+      1086,
+      1448
+    ],
+    "image": "assets/material-library/jade-metal.webp",
+    "label": "金属与编织帽体",
+    "note": "原作品图局部"
+  },
+  {
+    "id": "woven",
+    "recordId": "beyond-the-weave",
+    "source": "assets/art-beyond-the-weave-1.webp",
+    "cropPixels": [
+      326,
+      840,
+      760,
+      1129
+    ],
+    "sourceSize": [
+      1086,
+      1448
+    ],
+    "image": "assets/material-library/woven.webp",
+    "label": "水草编织结构",
+    "note": "原作品图局部"
+  },
+  {
+    "id": "cloth",
+    "recordId": "cloth-adrift",
+    "source": "assets/art-cloth-adrift-2.webp",
+    "cropPixels": [
+      435,
+      220,
+      972,
+      514
+    ],
+    "sourceSize": [
+      1450,
+      816
+    ],
+    "image": "assets/material-library/cloth.webp",
+    "label": "旧织物与连接",
+    "note": "原作品图局部"
+  },
+  {
+    "id": "lace",
+    "recordId": "practice:remake-lab",
+    "source": "assets/folio-p18-4.webp",
+    "cropPixels": [
+      338,
+      400,
+      838,
+      701
+    ],
+    "sourceSize": [
+      1250,
+      834
+    ],
+    "image": "assets/material-library/lace.webp",
+    "label": "共同制作中的织物",
+    "note": "既有现场图像局部"
+  }
+]

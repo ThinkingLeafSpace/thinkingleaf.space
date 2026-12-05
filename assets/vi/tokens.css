@@ -1,0 +1,15 @@
+/* V8.8 | VI V6.6, authoritative new interface tokens. No font binaries bundled. */
+@font-face{font-family:'Nanmi Local';src:local('纳米老宋-A'),local('纳米老宋 A'),local('Nanmi LaoSong A');font-display:swap}
+@font-face{font-family:'Huiwen Local';src:local('汇文明朝体'),local('汇文明朝体GBK'),local('Huiwen-MinchoGBK');font-display:swap}
+@font-face{font-family:'WenKai Mono Local';src:local('LXGW WenKai Mono'),local('LXGWWenKaiMono-Regular'),local('霞鹜文楷等宽');font-display:swap}
+:root{
+ --green:#2A5C46;--paper:#F6F1E3;--brown:#9E8B6E;--gold:#E6B422;--red:#C83C23;
+ --title-red:#BE2628;--dark-brown:#61482A;--jade:#347F61;--paper-deep:#EBE2CE;--paper-light:#FCF3EA;--clay:#D1AF99;
+ --ink:var(--green);--muted:var(--dark-brown);--line:color-mix(in srgb,var(--brown) 58%,transparent);--shadow:color-mix(in srgb,var(--green) 18%,transparent);
+ --font-display:'Nanmi Local','纳米老宋-A','Noto Serif CJK SC','Songti SC',serif;
+ --font-expression:'Huiwen Local','汇文明朝体','Noto Serif CJK SC','Songti SC',serif;
+ --font-body:'WenKai Mono Local','LXGW WenKai Mono','霞鹜文楷等宽','Kaiti SC','AR PL KaitiM GB','Noto Serif CJK SC',serif;
+ --font-script:'Apple Chancery',Georgia,serif;--font-en:Georgia,'Times New Roman',serif;--site-font:var(--font-body);
+ --gutter:clamp(16px,4vw,56px);--space:clamp(22px,4vw,52px);--radius:2px;
+ --material-paper:none;--material-cloth:none;--material-print:none;
+}

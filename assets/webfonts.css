@@ -1,0 +1,28 @@
+/* V8.11 Web typography: online families first, local/system fallback. */
+:root {
+ --font-aux:"Noto Serif CJK","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,"PingFang SC","Microsoft YaHei",serif;
+ --font-body:"LXGW WenKai Mono","WenKai Mono Local","LXGW WenKai","WenKai Installed","霞鹜文楷等宽","霞鹜文楷","Kaiti SC",KaiTi,var(--font-aux);
+ --font-display:"NanoOldSong-A","Nanmi Local","纳米老宋-A","Huiwen-mincho",var(--font-aux);
+ --font-expression:"Huiwen-mincho","Huiwen Local","汇文明朝体",var(--font-aux);
+ --font-en:Georgia,"Times New Roman",serif;
+ --font-script:"Apple Chancery",Georgia,"Times New Roman",serif;
+ --site-font:var(--font-body);
+ --archive-heading:var(--font-display);
+ --archive-body:var(--font-body);
+ --archive-en:var(--font-script);
+ --sc-serif:var(--font-display);
+}
+/* Retain editorial Latin type and distinguish heading, expression and reading roles. */
+html,body{font-family:var(--font-body)}
+button,input,select,textarea{font-family:var(--font-body)}
+body h1,body h2,body h3,body h4{font-family:var(--font-display)!important}
+body .site-brand-lockup__name,body .v88-expression{font-family:var(--font-expression)!important}
+body .site-brand-lockup__tagline{font-family:var(--font-body)!important}
+body .script,body .work-en{font-family:var(--font-script)!important}
+body .ef-home h1 span,body .v88-hero h1 small{font-family:var(--font-expression)!important}
+body .q-about-page.q-editorial-page .q-ed-hero-copy h1,body .hs-person h2{font-family:var(--font-en)!important}
+body .q-ed-chinese-name{font-family:var(--font-display)!important}
+body .q-brand-matrix-heading h3,body .q-matrix-grid article strong{font-family:var(--font-display)!important}
+/* Keep text legible when a network font fails; prevent long names widening narrow grids. */
+#app,#detail,#lightbox{overflow-wrap:anywhere}
+@media(max-width:850px){header.top .site-brand-lockup__name{white-space:nowrap} #app input[type=search],#app input[type=text],#app select{font-size:16px}}

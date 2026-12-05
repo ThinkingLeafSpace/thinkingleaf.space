@@ -1,0 +1,59 @@
+{
+  "source": "docs/profile-cooperation/source/筑居思_品牌介绍_202611_用户提供.pdf",
+  "source_page": 6,
+  "note": "四张图像直接裁取自用户提供的 2026-11 筑居思品牌介绍 PDF 第 6 页；未生成或替换图像。",
+  "items": [
+    {
+      "file": "assets/brand-matrix/wearable.webp",
+      "size": [
+        415,
+        623
+      ],
+      "source_bbox_pt": [
+        17.28,
+        117.24,
+        224.76,
+        428.52
+      ]
+    },
+    {
+      "file": "assets/brand-matrix/remake.webp",
+      "size": [
+        415,
+        622
+      ],
+      "source_bbox_pt": [
+        240.36,
+        117.36,
+        447.84,
+        428.52
+      ]
+    },
+    {
+      "file": "assets/brand-matrix/embodied-growth.webp",
+      "size": [
+        450,
+        618
+      ],
+      "source_bbox_pt": [
+        464.76,
+        117.72,
+        689.76,
+        426.72
+      ]
+    },
+    {
+      "file": "assets/brand-matrix/workshop.webp",
+      "size": [
+        461,
+        618
+      ],
+      "source_bbox_pt": [
+        706.8,
+        117.24,
+        937.32,
+        425.88
+      ]
+    }
+  ]
+}

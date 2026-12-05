@@ -1,0 +1,71 @@
+/* ZHUJUSI brand lockup: official emblem + Chinese wordmark + current tagline.
+   Shared by the main site and its standalone review pages. */
+.site-brand-lockup{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  flex:none;
+  color:inherit;
+  text-decoration:none;
+  white-space:nowrap;
+  line-height:1;
+  -webkit-tap-highlight-color:transparent;
+}
+.site-brand-lockup img{
+  display:block;
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+  object-fit:contain;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.site-brand-lockup__text{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:5px;
+}
+.site-brand-lockup__name{
+  display:block;
+  font-family:"LXGW WenKai","Noto Serif CJK SC","Songti SC",serif;
+  font-size:25px;
+  font-weight:500;
+  letter-spacing:.12em;
+  line-height:1.08;
+}
+.site-brand-lockup .site-brand-lockup__tagline{
+  display:block;
+  margin:0;
+  font-family:"Noto Serif CJK SC","Songti SC",serif;
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:.11em;
+  line-height:1.2;
+  opacity:.78;
+}
+.site-brand-lockup:focus-visible{
+  outline:2px solid #E6B422;
+  outline-offset:5px;
+  border-radius:2px;
+}
+.site-brand-lockup:hover .site-brand-lockup__name{
+  text-shadow:0 0 16px rgba(230,178,34,.18);
+}
+/* Keep each host header's own background and text color. */
+.preview-header .site-brand-lockup{color:var(--green,#2A5C46)}
+.preview-bar .site-brand-lockup{color:#F6F1E3}
+header.top .site-brand-lockup{color:inherit}
+.start-header .site-brand-lockup{color:#2A5C46}
+@media(max-width:700px){
+  .site-brand-lockup{gap:8px}
+  .site-brand-lockup img{width:40px;height:40px;flex-basis:40px}
+  .site-brand-lockup__name{font-size:21px;letter-spacing:.1em}
+  .site-brand-lockup .site-brand-lockup__tagline{font-size:8px;letter-spacing:.08em}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-brand-lockup *{transition:none!important;animation:none!important}
+}
